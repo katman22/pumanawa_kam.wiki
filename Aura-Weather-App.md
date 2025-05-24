@@ -73,12 +73,24 @@ production | Public release build | Uses live AdMob IDs and secure tokens
 JWT information is held in eas config. We also use SecureStore through Expo where possible. There were some issues reading token on load from SecureStore so the JWT is added on build. It IS possible for a decompile to show keys. Security side if we do get additional / excessive traffic a change to the key is a config item on the server. This means we have a quick response if there are security concerns.
 
 
-### 🔧 Build Commands
-🧪 Internal Testing
+
+## 🔧 Build Commands
+### 🧪 Internal Testing
 
 `eas build -p android --profile preview`
 
-1. Uses preview settings in eas.json
+### 🧪 Closed Testing
+
+`eas build -p android --profile production`
+
+### 🍏 Submitting to Apple
+
+`npx eas build --platform ios --profile production`
+
+Builds take a typical 13mins.
+
+All Builds
+1. Use environment i.e. 'production, 'preview'; settings in eas.json
 1. Good for internal or closed testing.
 1. AdMob test unit IDs active.
 
@@ -113,6 +125,9 @@ JWT information is held in eas config. We also use SecureStore through Expo wher
     }
   }
 }
+Also using ENV file so we have updates there needed to.
+API_JWT_TOKEN={Prod token}
+API_SERVER=https://pumanawa-kam.onrender.com/api/v1# for local http://192.168.11.60:3000/api/v1/#
 `
 **Note:** A physical device I.E. phone in hand; is preferred to test. Once a server is booted developer can `npx expo start` and use phone camera to scan QR and receive latest build from local development server. Admob creates issues with native react components and will fail builds if ran from typical npx expo start I.E. not a development build.
 
