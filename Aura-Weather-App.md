@@ -1,6 +1,25 @@
 # Aura Weather
 ## What’s new
-Initial Release. Index page with location search options. Full forecast available along with satellite imagery. Features in app include; tap to zoom, add recent searches, find location, hourly forecast, update forecast on demand.
+New Features
+
+* Tap to see forecast details. Short forecast is hidden by default. Tapping the screen icon will open the short description.
+* Themes were added. Tapping the paint palette will cycle through available themes
+* Hourly forecast contains up to 4 days of information along with additional fields on expansion for dew point and humidity as well as the short forecast.
+* User can now remove items in recent history
+* Recent history items can become favorites
+* Favorites will load by default when app has been reopened
+
+Initial Release
+* Index page with location search options. 
+* Full forecast available along with satellite imagery. 
+* Features in app include; 
+1. tap to zoom, 
+2. add recent searches, 
+3. find location, 
+4. hourly forecast, 
+ 5. update forecast on demand.
+
+
 
 ### Features:
 
@@ -26,6 +45,19 @@ Aura Weather is ideal for skiers, hikers, travelers, and anyone who needs weathe
 <img src="https://github.com/user-attachments/assets/a0a71a06-86c3-4e6d-b197-30238e1ccae6" alt="Screenshot" width="200"/>
 <img src="https://github.com/user-attachments/assets/3dab56ac-f4a9-4247-883a-17b4634573a9" alt="Screenshot" width="200"/>
 <img src="https://github.com/user-attachments/assets/4a247914-30d5-4657-8416-a544832fe881" alt="Screenshot" width="200"/>
+
+## Development notes
+
+### Building for dev
+Devs need an apk from Expo to build locally and see local server updates. If production version aab is installed it will need to be uinstalled prior to running the Dev built apk.
+
+If there are issues with seeing changes make it onto a phone a removal of the nmp modules and rebuild can often correct this. That and a clear cache on rebuild are the first options a dev needs to complete.
+
+`rm -rf node_modules .expo .expo-shared package-lock.json`
+
+`npm install`
+
+`npx expo start --clear`
 
 ## 🛠️ Build & Release Process
 
@@ -102,4 +134,23 @@ Going through Play Console and troubleshooting configuration is an entirely diff
 * Optional: manually bump version name in app.config.js if needed
 
 
+### 🍏 iOS build failed:
+Compatible versions of some pods could not be resolved.
+You are seeing this error because either:
+  - Some of the pods used in your project depend on different versions of the same pod. See logs for more information.
+  - If you are caching Podfile.lock using "cache" field in eas.json, then versions there might not match required values in Podspecs of some installed libraries. To fix this, you can re-run build command with "--clear-cache" option, or select "Clear cache and retry build" on the build page.
+
+For this error you want to clear cache and potentially rebuild all Pods.
+
+Try a clear cache first.
+
+`npx eas build --platform ios --profile production --clear-cache`
+
+Rebuilding Pods if needed.
+
+`cd ios`
+
+`rm -rf Pods Podfile.lock`
+
+`pod install --repo-update`
 
