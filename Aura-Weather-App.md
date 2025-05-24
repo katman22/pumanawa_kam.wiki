@@ -83,13 +83,37 @@ JWT information is held in eas config. We also use SecureStore through Expo wher
 
 `eas build -p android --profile production`
 
+Once build is complete login to 
+[Dev Play Console](https://play.google.com/console/u/0/developers/)
+
+Go to 'Closed Testing' track > Manage track > Create new release. 
+
+Add the new AAB file. Add any notes or copy from a previous release. Submit for review. 
+
+**Note:** Builds are set to auto release on approval from google. Submit and wait on validation (13-15 mins). If validation passes submit for approval. Any issues found on submit need to be addresed prior to being able to submit for review.
+
 ### 🍏 Submitting to Apple
 
 `npx eas build --platform ios --profile production`
 
+`npx eas submit --platform ios --profile production`
+
+**Note:** IOS folder is present so Info.plist MUST be updated if submitting a new version to the Apple Store.
+
+    <key>CFBundleShortVersionString</key>
+    <string>2.0.0</string>
+
+When build is complete and IOS build is uploaded to Apple Go to the App and click the + next to the Heading iOS APP. The + will not be there unless a new build is available. Click plus > Select latest build > Click next and follow instructions until you can submit the build for review. 
+
+**Note:** Not currently doing ANY Test Flight testing. Its all happening on the fly for iOS but we do have a large group for Android and have caught all the reported iOS bugs on Android also.
+
+[Apple Connect Store](https://appstoreconnect.apple.com/apps)
+
+Select the app, in the tope left corner click the + and select 
+
 Builds take a typical 13mins.
 
-All Builds
+### All Builds
 1. Use environment i.e. 'production, 'preview'; settings in eas.json
 1. Good for internal or closed testing.
 1. AdMob test unit IDs active.
@@ -124,11 +148,14 @@ All Builds
       }
     }
   }
-}
+}`
+
 Also using ENV file so we have updates there needed to.
+
 API_JWT_TOKEN={Prod token}
-API_SERVER=https://pumanawa-kam.onrender.com/api/v1# for local http://192.168.11.60:3000/api/v1/#
-`
+
+API_SERVER=https://pumanawa-kam.onrender.com/api/v1. # for local http://192.168.11.60:3000/api/v1/ #
+
 **Note:** A physical device I.E. phone in hand; is preferred to test. Once a server is booted developer can `npx expo start` and use phone camera to scan QR and receive latest build from local development server. Admob creates issues with native react components and will fail builds if ran from typical npx expo start I.E. not a development build.
 
 ### 📤 Uploading to Google Play
