@@ -76,6 +76,23 @@ JWT information is held in eas config. We also use SecureStore through Expo wher
 
 ## 🔧 Build Commands
 ### 🧪 Internal Testing
+Build local and use android studio to load the apk / install the app on the phone.
+
+`eas build -p android --profile development --local`
+
+The above build will return an apk file that android studio can now use to install the app.
+
+`kameronwere@Kamerons-MacBook-Pro canyon_travel % adb devices`
+
+`List of devices attached`
+
+`R38M905M6GF     device`
+
+Install
+`adb -s R38M905M6GF install build-1749066196571.apk`
+
+Uninstall
+`adb -s R38M905M6GF uninstall build-1749066196571.apk`
 
 `eas build -p android --profile preview`
 
